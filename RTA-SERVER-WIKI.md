@@ -65,7 +65,7 @@ It returns a string which is like an url with "http://" added in the beginning a
             Boolean isAvailable = false;  //just for debugging
 
             IPGlobalProperties ipGlobalProperties = IPGlobalProperties.GetIPGlobalProperties();
-            //TcpConnectionInformation[] tcpConnInfoArray = ipGlobalProperties.GetActiveTcpConnections();  //not needed anymore
+    
 
             IPEndPoint[] objEndPoints = ipGlobalProperties.GetActiveTcpListeners();
 
@@ -88,10 +88,17 @@ It returns a string which is like an url with "http://" added in the beginning a
             return port;
         }
 ````
+<br>
+
+**private void dispatcherTimer_Tick(object sender, EventArgs e)** : This gets the count of the client and shows it on
+ClientCount Text Block. it also checks whether the server is null or not so it does not face any exception. 
+
+**private void StartButton_Click(object sender, RoutedEventArgs e)** : It starts the serve. But also checks if the server is running or not. If running, hitting start button will show an error message box, prohibiting multiple server run.
+
 # rtaNetworking.Streaming
 
 # ImageStreamingServer.cs : 
-**Screen.Snapshots(640,480,true)** is used to set the resolution and showing the cursor. It Uses an overloaded function Snapshots from the static class Screen which is a little below on this cs file.
+**Screen.Snapshots(480,true)** is used to set the resolution and showing the cursor. It Uses an overloaded function Snapshots from the static class Screen which is a little below on this cs file. This SnapShots(int height, bool showCursor) function just takes the resolution requirement as height ( 480 is more like 480p ). We calculate the width inside, using the server screen display ratio. Then we use this dimensions for destination image.
 
 The Interval is the delay (in ms) between each images to send. So frame rate is basically = 1000ms / Interval.
 For now we are keeping this at 15fps.
@@ -103,6 +110,8 @@ The Start() and Stop() functions are used for thread starting and stopping.
 **private void ClientThread(object client) :**  Each client connection will be served by this thread. This is where we actually use the MjpegWriter object to write images as MJPEG from the ImageSource. We shall go the MjpegWriter very soon.
 
 **Screen** static class deals with all the viewing functions and returning the images. 
+
+**public int getPortNumber()** is used to return myPort which is an instance variable of this class. this myPort gets it's value in **private void ServerThread(object state)** where (int)state is assigned to myPort. This getPortNumber() function is used in MainWindow.xaml.cs to attach it with the url.
 
 <br>
 
@@ -154,11 +163,11 @@ There are several overloaded write functions here, which are given below :
 
 # Running the project
 
-First, we need to manually run the red5 server. It is just running the batch file in the red5-server directory.
+First, We have to run the solution of this project.
 
-Secondly, We have to run the solution of this project.
+Secondly, We hit the Start Streaming Button. Then we get an url in the text field below and client count shows 0 since no one is connected yet.
 
-After that; pasting the server URL in any browser or client-player-textfield, and hitting enter or play button, we can see the server's screen.
+After that; pasting the server URL in any browser or client-player-textfield, and hitting enter or play button, we can see the server's screen. The client count will increase/decrease accordingly.
 
 
 
