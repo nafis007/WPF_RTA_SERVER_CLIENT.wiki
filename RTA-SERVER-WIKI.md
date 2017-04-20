@@ -26,12 +26,16 @@ This is where the main window components are initialized and other functions are
 
 **public void initializeTimer()** initializes necessary things for using DispatcherTimer. This is used for counting the current connected clients on the server.
 
-**private string getServerIpAndPortURL(ImageStreamingServer server) : ** The code snippet is given below : 
+**private string getServerIpAndPortURL(ImageStreamingServer server)** : The code snippet is given below : 
 
 Here we try to receive the ip address of the server by host name. But there can be multiple ips on the same pc, like if an emulator is installed on that. To handle this issue, we always get the last ip address from the address list, since it gives the actual ip which the server is using to stream the shared screen.
 
+The ImageStreamingServer is passed in this function to get the server port number which is in the library : rtaNetworking.Streaming.
+
+It returns a string which is like an url with "http://" added in the beginning and the rest is the IP:Port. Because the client url field only accepts this format.
+
 ```` 
-private string getServerIpAndPortURL(ImageStreamingServer server)
+       private string getServerIpAndPortURL(ImageStreamingServer server)
        {
             string hostName = Dns.GetHostName(); // Retrive the Name of HOST
 
@@ -53,6 +57,37 @@ private string getServerIpAndPortURL(ImageStreamingServer server)
 
 <br>
 
+**private int getAvailablePort(int port)** : In the _Server.Start(int port) we need to give the server a valid port. But if we just hard coded it, the same port could have been being used for some other server in the same machine, before our this server started. That would result in a port collision. To avoid that, we use this function. It takes the port number, checks if it is free. If free, it just returns it. If not, it tries another port by adding 2 to it and keeps this process going until it does not collide with any other server. The code snippet is given below:
+
+````
+        private int getAvailablePort(int port)
+        {
+            Boolean isAvailable = false;  //just for debugging
+
+            IPGlobalProperties ipGlobalProperties = IPGlobalProperties.GetIPGlobalProperties();
+            //TcpConnectionInformation[] tcpConnInfoArray = ipGlobalProperties.GetActiveTcpConnections();  //not needed anymore
+
+            IPEndPoint[] objEndPoints = ipGlobalProperties.GetActiveTcpListeners();
+
+            foreach (IPEndPoint endPoint in objEndPoints)
+            {
+                System.Diagnostics.Debug.WriteLine("Checking bug : " + endPoint.Port);
+                if (endPoint.Port == port)
+                {
+                    isAvailable = false;
+                    port += 2;
+                }
+                else
+                {
+                    isAvailable = true;
+                    
+                }
+            }
+
+            System.Diagnostics.Debug.WriteLine("Checking port avaialability : " + isAvailable + " " + port);
+            return port;
+        }
+````
 # rtaNetworking.Streaming
 
 # ImageStreamingServer.cs : 
