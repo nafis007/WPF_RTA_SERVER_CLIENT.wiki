@@ -4,7 +4,7 @@ Welcome to the WPF_RTA_SERVER_CLIENT wiki!
 
 //this is the WPF Version of the previous WinForm Version[WinFormVersion](https://github.com/nafis007/RTA-Screen-Sharing-Player-Client)
 
-CODEC : MjpegProcessor
+CODEC NEEDED IN REFERENCES : MjpegProcessor
 
 # DisplayForm
 
