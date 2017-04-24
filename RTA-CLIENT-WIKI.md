@@ -22,7 +22,7 @@ There is a checking for multiple button click on the Play Button. Only a single 
 <br>
 
 # Running this project :
-Firstly, we need to follow the procedures described here : [First follow these steps](https://github.com/nafis007/RTA-Desktop-Screen-Sharing/wiki)
+Firstly, we need to run the server and start streaming. That will give us the server url.
 
 Then we just need to start the solution of this project and paste the server URL(with port number) in the text box and hit the play button.
 
