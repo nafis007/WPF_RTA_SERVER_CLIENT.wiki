@@ -27,3 +27,5 @@ Firstly, we need to run the server and start streaming. That will give us the se
 Then we just need to start the solution of this project and paste the server URL(with port number) in the text box and hit the play button.
 
 The Server's Screen should be displayed now.
+
+The Flow Chart is given in the root (WPF_RTA_SERVER_CLIENT) of this repository.
