@@ -28,4 +28,5 @@ Then we just need to start the solution of this project and paste the server URL
 
 The Server's Screen should be displayed now.
 
-The Flow Chart is given in the root (WPF_RTA_SERVER_CLIENT) of this repository.
+The Flow Chart is given in the root (WPF_RTA_SERVER_CLIENT) of this repository. 
+And, the editable link is this : [RTA_Client_FlowChart_EditableLink](https://creately.com/diagram/j1vzsh412/pL5guDchGdsKuBn55mACt6XO6dU%3D)
