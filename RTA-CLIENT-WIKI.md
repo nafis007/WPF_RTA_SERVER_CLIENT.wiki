@@ -21,7 +21,7 @@ This takes the images from the Image box.
 There is a checking for multiple button click on the Play Button. Only a single button click will work. Trying to play for more than once will give an error message. This will occurs of course when a valid URL is given. In case the URL Field is empty, and some one hits the play button, it will show a message box saying to give a valid URL.
 <br>
 
-# Running this project :
+# Running this project/Application :
 Firstly, we need to run the server and start streaming. That will give us the server url.
 
 Then we just need to start the solution of this project and paste the server URL(with port number) in the text box and hit the play button.
