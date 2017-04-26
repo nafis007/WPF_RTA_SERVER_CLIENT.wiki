@@ -171,6 +171,6 @@ After that; pasting the server URL in any browser or client-player-textfield, an
 
 The Flow Charts (PART1 & PART2) are given in the root (WPF_RTA_SERVER_CLIENT) of this repository. And, the editable links are : 
 
-PART1 : [RTA_SERVER_PART1EditableLink](https://creately.com/diagram/j1xfnr831/gAiNtly6dvZfAndt5xDpnNT7Fc%3D)
+PART1 : [RTA_SERVER_FlowChart_PART1_EditableLink](https://creately.com/diagram/j1xfnr831/gAiNtly6dvZfAndt5xDpnNT7Fc%3D)
 
-PART2 : [RTA_SERVER_PART2EditableLink](https://creately.com/diagram/j1xgbqeg1/iF80adCyYH2DHYFwtmlrqUgNjA%3D)
+PART2 : [RTA_SERVER_FlowChart_PART2_EditableLink](https://creately.com/diagram/j1xgbqeg1/iF80adCyYH2DHYFwtmlrqUgNjA%3D)
